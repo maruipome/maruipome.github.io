@@ -14,48 +14,50 @@
 <style>
 @font-face{font-family:Maru;font-weight:500;font-display:swap;src:url(font/maru500.woff2) format("woff2")}
 @font-face{font-family:Maru;font-weight:900;font-display:swap;src:url(font/maru900.woff2) format("woff2")}
-:root{--night:#040f2f;--night2:#0b1a45;--cream:#fbeed6;--fur:#ffb765;--dim:#aeb9d8;--moon:min(76vw,46vh,380px)}
+:root{--night:#040f2f;--night2:#0b1a45;--cream:#fbeed6;--fur:#ffb765;--dim:#aeb9d8;--moon:min(62vw,34vh,300px);--out:calc(50vw + 60%);--in:calc(-50vw - 60%)}
 *{box-sizing:border-box}
 html{background:var(--night);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--cream);font:500 17px/1.85 Maru,"Hiragino Maru Gothic ProN",sans-serif;overflow-x:hidden;background:radial-gradient(120vw 70vh at 50% 20vh,rgba(255,170,84,.13),transparent 62%),linear-gradient(var(--night),#050b20)}
 a{color:inherit}
-header{padding:clamp(28px,7vh,70px) 22px 12px;text-align:center}
+header{padding:clamp(14px,3vh,34px) 22px 8px;text-align:center}
 #moon{display:block;width:var(--moon);height:var(--moon);margin:0 auto;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #moon:focus-visible{outline:3px solid var(--fur);outline-offset:6px}
 #moon img{display:block;width:100%;height:100%;animation:sway 6s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
 #moon.roll img{animation:roll 2.6s linear}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 /* 右へ転がって消え、左から戻ってくる */
-@keyframes roll{0%{transform:translateX(0) rotate(0)}48%{transform:translateX(calc(50vw + 60%)) rotate(360deg);animation-timing-function:step-end}48.1%{transform:translateX(calc(-50vw - 60%)) rotate(360deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}100%{transform:translateX(0) rotate(720deg)}}
-h1{margin:clamp(14px,3vh,26px) 0 8px;font-weight:900;font-size:clamp(31px,9.7vw,56px);line-height:1.25;letter-spacing:.02em;white-space:nowrap}
-header p{margin:0 auto;color:var(--dim);font-size:clamp(16px,4.5vw,20px)}
-main{max-width:680px;margin:0 auto;padding:34px 20px 20px}
+@keyframes roll{0%{transform:translateX(0) rotate(0)}48%{transform:translateX(var(--out)) rotate(360deg);animation-timing-function:step-end}48.1%{transform:translateX(var(--in)) rotate(360deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}100%{transform:translateX(0) rotate(720deg)}}
+h1{margin:clamp(6px,1.6vh,18px) 0 2px;font-weight:900;font-size:clamp(31px,9.7vw,56px);line-height:1.25;letter-spacing:.02em;white-space:nowrap}
+header p{margin:0 auto;color:var(--dim);font-size:clamp(14px,4.1vw,20px);white-space:nowrap}
+main{max-width:680px;margin:0 auto;padding:12px 20px 20px}
 .work{display:block;text-decoration:none;background:var(--night2);border-radius:26px;overflow:hidden}
 .work img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
-.work div{padding:20px 22px 24px}
-.work h2{margin:0;font-weight:900;font-size:clamp(24px,6.6vw,32px);line-height:1.35}
-.work p{margin:6px 0 0}
-.work .s{color:var(--dim);font-size:15px}
-.go{display:block;margin-top:18px;padding:13px 0;border-radius:999px;background:var(--fur);color:#2a1503;font-weight:900;font-size:19px;line-height:1.5;text-align:center}
+.work .b{padding:14px 20px 22px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.work h2{margin:0;font-weight:900;font-size:clamp(22px,6.3vw,32px);line-height:1.35;white-space:nowrap}
+.work p{margin:12px 0 0}
+.work .s{margin-top:6px;color:var(--dim);font-size:15px}
+.go{flex:none;padding:9px clamp(22px,7.4vw,44px);border-radius:999px;background:var(--fur);color:#2a1503;font-weight:900;font-size:19px;line-height:1.5}
 .work:hover .go{background:#ffc885}.work:focus-visible{outline:3px solid var(--fur);outline-offset:4px}
 .how{margin:44px 2px 0}.how h2{margin:0 0 6px;font-weight:900;font-size:20px}.how p{margin:0;color:var(--dim)}
 footer{max-width:680px;margin:0 auto;padding:30px 22px 46px;color:var(--dim);font-size:14px;line-height:1.75}
+/* 横に広い画面は、顔と名前を横に並べて、作品を最初の画面に入れる */
+@media(min-width:760px) and (min-aspect-ratio:1/1){:root{--moon:min(32vh,240px);--out:85vw;--in:-60vw}header{display:flex;align-items:center;justify-content:center;gap:34px;text-align:left}#moon{margin:0}h1{margin-top:0}}
 @media(prefers-reduced-motion:reduce){#moon img{animation:none}}
 </style>
 </head>
 <body>
 <header>
 <button id="moon" type="button" aria-label="丸いポメラニアンを転がす"><img src="img/moon.webp" width="900" height="900" alt=""></button>
-<h1>丸いポメラニアン</h1>
-<p>推理ゲームを作っています。<br>どれも無料、登録なしで遊べます。</p>
+<div><h1>丸いポメラニアン</h1>
+<p>無料・登録なしの推理ゲームを作っています。</p></div>
 </header>
 <main>
 <a class="work" href="muteki/">
 <img src="img/muteki.jpg" width="1200" height="630" alt="霧笛の検証官の表紙。霧の港を背に、写真の板を手にした青年と、振り返る女性">
-<div><h2>霧笛の検証官</h2>
+<div class="b"><div class="hd"><h2>霧笛の検証官</h2><span class="go">遊ぶ</span></div>
 <p>証言の食い違いを、証拠で突く。霧の港町で起きる五つの事件が、最後の一話でつながる。</p>
-<p class="s">全五話　3〜5時間　途中から続きができます<br>殺人や死別の描写があります</p>
-<span class="go">遊ぶ</span></div>
+<p class="s">全五話　3〜5時間　途中から続きができます<br>殺人や死別の描写があります</p></div>
 </a>
 <section class="how"><h2>作り方</h2>
 <p>考える、遊ぶ、直しを頼む。そこまでが丸いポメラニアンの役目です。話とプログラムは Claude、絵は ChatGPT が作っています。納得がいかない時は、事件の真相から作り直しています。</p></section>
