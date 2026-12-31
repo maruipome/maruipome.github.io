@@ -1,0 +1,34 @@
+霧笛の検証官　出典と権利
+
+■ 作者
+丸いポメラニアン（企画、試し遊び、直しの注文）
+
+■ 題の画面・人物・場所・証拠品・見せ場の絵
+ChatGPT（OpenAI）の画像生成で作り、文字や細部を描き足したもの。
+
+■ 各話の扉と、一部の場面の絵
+小林清親（1847〜1915）の木版画。著作権の保護期間は終わっています。
+画像：ロサンゼルス郡立美術館、ホノルル美術館、シカゴ美術館ほかの所蔵品
+（ウィキメディア・コモンズ、シカゴ美術館の公開画像）
+
+■ 話・証拠の書類・プログラム
+Claude（Anthropic）が、このゲームのために作ったもの。
+話は、作者と ChatGPT の意見を聞いて直しました。
+
+■ 音楽
+FreePD.com で公開されていた曲（CC0）
+  Nostalgic Piano / Take the Sting Out / Martini Sunset / Hidden Truth /
+  Driving Concern / The Drama / Beginning of Conflict / The Enemy /
+  Evil Incoming / Horror Suspense / Think About It / Night Vigil /
+  Isolation Waltz / Honor Bound / Winter / Burt's Requiem
+  （作曲：Rafael Krux、Bryan Teoh、Kevin MacLeod、Alexander Nakarada ほか）
+John Bartmann「Tender Moment」（CC0）
+
+■ 効果音・劇中の放送
+このゲームのための合成音。
+
+■ 書体
+しっぽり明朝 B1、Klee One（SIL Open Font License 1.1。font/OFL.txt）
+使う字だけに絞って同梱しています。
+
+この話は作り話です。出てくる人、店、役所、事件は、実在のものと関係ありません。
